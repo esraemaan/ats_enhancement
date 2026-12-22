@@ -1,33 +1,18 @@
-### Ats Enhancement
+# ATS Enhancement (Frappe HR App)
 
-Custom ATS enhancements for HRMS
+Automated Applicant Tracking System (ATS) enhancements built on Frappe / ERPNext / HRMS.
 
-### Installation
+## Key Features
+- **Resume Parsing & Weighted Scoring:** Regex-based skill & experience extraction (`utils/parser.py`) and weighted scoring (`utils/scorer.py`) backed by typed DTOs (`dto.py`) and constants (`constants.py`).
+- **AI Candidate Summarization & Benchmarking:** Fault-tolerant PDF text extraction and Groq LLM summarization (`utils/ai_service.py`) with latency profiling (`docs/performance_benchmark.md`) and zero unhandled `500` exceptions.
+- **Interview Feedback Aggregation:** `ATS Interview Feedback` DocType with lifecycle hooks that automatically compute `average_interview_score` on `Job Applicant`.
+- **Pipeline Configuration:** `ATS Dashboard Config` DocType for managing stage order, score thresholds, and auto-rejection cutoffs.
+- **Job Applicant Custom Fields & Fixtures:** `AI Score`, `AI Summary`, `Skills Extracted`, and `Source Channel` exported in `ats_enhancement/fixtures/custom_field.json`.
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+## Documentation
+- [System Architecture](./ARCHITECTURE.md)
+- [Frappe HR ATS DocType Mapping](./docs/ats_doctype_mapping.md)
+- [Performance Benchmarking Report](./docs/performance_benchmark.md)
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app ats_enhancement
-```
-
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
-
-```bash
-cd apps/ats_enhancement
-pre-commit install
-```
-
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### License
-
-mit
+## Related Internship Repository
+- Earlier LMS Technical Design & Week 1 Setup Repo: [esraemaan/cynaris-internship-anjuman](https://github.com)
