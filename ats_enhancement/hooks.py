@@ -266,3 +266,13 @@ app_license = "mit"
 
 
 after_migrate = ["ats_enhancement.setup.after_migrate"]
+
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["dt", "=", "Job Applicant"],
+            ["fieldname", "in", ["ai_score", "ai_summary", "skills_extracted", "source_channel", "average_interview_score"]],
+        ],
+    }
+]

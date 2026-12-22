@@ -11,7 +11,33 @@ def after_migrate():
                     "insert_after": "applicant_rating",
                     "read_only": 1,
                     "default": "0",
-                }
+                },
+                {
+                    "fieldname": "ai_score",
+                    "label": "AI Score",
+                    "fieldtype": "Float",
+                    "insert_after": "status",
+                },
+                {
+                    "fieldname": "ai_summary",
+                    "label": "AI Summary",
+                    "fieldtype": "Text",
+                    "insert_after": "ai_score",
+                },
+                {
+                    "fieldname": "skills_extracted",
+                    "label": "Skills Extracted",
+                    "fieldtype": "Table",
+                    "options": "Applicant Skill",
+                    "insert_after": "ai_summary",
+                },
+                {
+                    "fieldname": "source_channel",
+                    "label": "Source Channel",
+                    "fieldtype": "Select",
+                    "options": "\nLinkedIn\nNaukri\nDirect\nReferral",
+                    "insert_after": "skills_extracted",
+                },
             ]
         },
         update=True,
