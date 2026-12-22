@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "autoname": "field:stage_name",
+ "creation": "2026-12-22 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "stage_name",
+  "stage_order",
+  "is_active",
+  "min_score_threshold",
+  "auto_reject_below",
+  "skill_weight",
+  "experience_weight"
+ ],
+ "fields": [
+  {
+   "fieldname": "stage_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stage Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "stage_order",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Stage Order",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Active"
+  },
+  {
+   "default": "60",
+   "fieldname": "min_score_threshold",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Min Score Threshold",
+   "reqd": 1
+  },
+  {
+   "default": "40",
+   "fieldname": "auto_reject_below",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Auto Reject Below",
+   "reqd": 1
+  },
+  {
+   "default": "0.7",
+   "fieldname": "skill_weight",
+   "fieldtype": "Float",
+   "label": "Skill Weight"
+  },
+  {
+   "default": "0.3",
+   "fieldname": "experience_weight",
+   "fieldtype": "Float",
+   "label": "Experience Weight"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-22 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ats Enhancement",
+ "name": "ATS Dashboard Config",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "HR User"
+  }
+ ],
+ "sort_field": "stage_order",
+ "sort_order": "ASC",
+ "states": []
+}
