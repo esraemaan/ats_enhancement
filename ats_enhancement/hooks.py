@@ -276,3 +276,9 @@ fixtures = [
         ],
     }
 ]
+
+doc_events = {
+    "Job Applicant": {
+        "on_update": "ats_enhancement.job_applicant.job_applicant.on_update",
+    }
+}
