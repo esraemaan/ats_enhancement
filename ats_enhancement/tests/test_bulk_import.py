@@ -4,6 +4,7 @@ from unittest.mock import patch
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from ats_enhancement.api import bulk_import_resumes
+from ats_enhancement.tests.test_resume_parser import _build_minimal_pdf
 
 class TestBulkImportResumes(FrappeTestCase):
     def tearDown(self):
@@ -19,7 +20,7 @@ class TestBulkImportResumes(FrappeTestCase):
 
     @patch("frappe.enqueue")
     def test_bulk_import_creates_applicant_and_attaches_pdf(self, mock_enqueue):
-        pdf_bytes = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
+        pdf_bytes = _build_minimal_pdf("Jane Doe - Python Developer")
         upload = SimpleNamespace(filename="jane_doe_resume.pdf", stream=io.BytesIO(pdf_bytes))
 
         with patch.object(frappe, "request", SimpleNamespace(files={"file": upload})):
