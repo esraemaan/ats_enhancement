@@ -282,3 +282,7 @@ doc_events = {
         "on_update": "ats_enhancement.job_applicant.job_applicant.on_update",
     }
 }
+
+doctype_list_js = {
+    "Job Applicant": "public/js/job_applicant_list.js"
+}
