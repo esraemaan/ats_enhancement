@@ -1,7 +1,6 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from ats_enhancement.ats_enhancement.page.ats_dashboard.ats_dashboard import (
-    fetch_top_applicants_by_opening,
     get_context,
     get_dashboard_data,
 )
@@ -11,22 +10,39 @@ class TestATSDashboardPage(FrappeTestCase):
         frappe.db.rollback()
 
     def test_top_10_applicants_per_active_opening_and_excludes_closed(self):
-        company = frappe.db.get_single_value("Global Defaults", "default_company") or frappe.db.get_value("Company", {}, "name")
+        company = frappe.db.get_value("Company", {}, "name")
+        if not company:
+            company = frappe.get_doc({
+                "doctype": "Company",
+                "company_name": "ATS Test Corp",
+                "abbr": "ATC",
+                "default_currency": "INR",
+                "country": "India",
+            }).insert(ignore_permissions=True).name
+
+        designation = frappe.db.get_value("Designation", {}, "name")
+        if not designation:
+            designation = frappe.get_doc({
+                "doctype": "Designation",
+                "designation_name": "Software Engineer",
+            }).insert(ignore_permissions=True).name
+
         open_job = frappe.get_doc({
             "doctype": "Job Opening",
             "job_title": "Test ATS Python Lead",
             "status": "Open",
-            **({"company": company} if company else {}),
+            "company": company,
+            "designation": designation,
         }).insert(ignore_permissions=True)
 
         closed_job = frappe.get_doc({
             "doctype": "Job Opening",
             "job_title": "Test ATS Closed Role",
             "status": "Closed",
-            **({"company": company} if company else {}),
+            "company": company,
+            "designation": designation,
         }).insert(ignore_permissions=True)
 
-        # Insert 12 applicants with scores 10, 20, ..., 120 (capped at 100 or raw float)
         for i in range(1, 13):
             frappe.get_doc({
                 "doctype": "Job Applicant",
