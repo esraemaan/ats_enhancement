@@ -1,5 +1,5 @@
-DEFAULT_SKILL_WEIGHT = 0.7
-DEFAULT_EXPERIENCE_WEIGHT = 0.3
+DEFAULT_SKILL_WEIGHT = 0.5
+DEFAULT_EXPERIENCE_WEIGHT = 0.5
 
 KNOWN_SKILLS = [
     "python", "java", "sql", "javascript", "react",
