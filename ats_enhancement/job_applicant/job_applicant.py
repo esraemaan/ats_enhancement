@@ -1,5 +1,6 @@
 import frappe
-from ats_enhancement.utils.ai_service import extract_text_from_resume, generate_summary
+from ats_enhancement.utils.ai_service import generate_summary
+from ats_enhancement.utils.resume_parser import extract_text_from_resume
 from ats_enhancement.utils.parser import parse_resume
 from ats_enhancement.utils.scorer import calculate_score
 
