@@ -1,5 +1,5 @@
 import frappe
-from ats_enhancement.utils.ai_service import generate_summary
+from ats_enhancement.utils.ai_summary import generate_summary
 from ats_enhancement.utils.resume_parser import extract_text_from_resume
 from ats_enhancement.utils.scorer import calculate_score, extract_years_experience
 from ats_enhancement.utils.skill_extractor import SKILLS_LIST, extract_skills
