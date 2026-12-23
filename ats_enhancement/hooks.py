@@ -279,6 +279,8 @@ fixtures = [
 
 doc_events = {
     "Job Applicant": {
+        "before_save": "ats_enhancement.job_applicant.job_applicant.auto_reject_if_low",
+        "after_insert": "ats_enhancement.job_applicant.job_applicant.after_insert",
         "on_update": "ats_enhancement.job_applicant.job_applicant.on_update",
     }
 }
