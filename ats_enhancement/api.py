@@ -1,42 +1,59 @@
 import os
 import frappe
 from frappe.utils.file_manager import save_file
+from ats_enhancement.utils.parse_resume import parse_resume
 
 @frappe.whitelist()
 def bulk_import_resumes():
-    """Accept an uploaded resume PDF via FileUploader, create a Job Applicant, and attach the file."""
-    uploaded_file = frappe.request.files.get("file") if getattr(frappe, "request", None) else None
-    if not uploaded_file:
-        frappe.throw("No resume file uploaded.")
+    """Create a Job Applicant record for each uploaded PDF resume, attach the file, and score it."""
+    files = []
+    if getattr(frappe, "request", None) and getattr(frappe.request, "files", None):
+        if hasattr(frappe.request.files, "getlist"):
+            files = frappe.request.files.getlist("file")
+        elif "file" in frappe.request.files:
+            val = frappe.request.files["file"]
+            files = val if isinstance(val, list) else [val]
 
-    filename = uploaded_file.filename or "resume.pdf"
-    if not filename.lower().endswith(".pdf"):
-        frappe.throw("Only PDF resumes are supported.")
+    if not files:
+        frappe.throw("No resume files uploaded.")
 
-    base_name = os.path.splitext(filename)[0].replace("_", " ").replace("-", " ").strip().title() or "Candidate"
-    slug = "".join(ch.lower() if ch.isalnum() else "." for ch in base_name).strip(".") or "candidate"
-    email_id = f"{slug}.{frappe.generate_hash(length=5)}@imported.local"
+    created = []
+    for uploaded_file in files:
+        filename = getattr(uploaded_file, "filename", None) or "resume.pdf"
+        if not filename.lower().endswith(".pdf"):
+            frappe.throw(f"Only PDF resumes are supported: {filename}")
 
-    applicant = frappe.get_doc({
-        "doctype": "Job Applicant",
-        "applicant_name": base_name,
-        "email_id": email_id,
-        "source_channel": "Direct",
-    }).insert(ignore_permissions=True)
+        stream = getattr(uploaded_file, "stream", uploaded_file)
+        content = stream.read()
+        if not content:
+            continue
 
-    file_doc = save_file(
-        fname=filename,
-        content=uploaded_file.stream.read(),
-        dt="Job Applicant",
-        dn=applicant.name,
-        is_private=0,
-    )
+        base_name = os.path.splitext(filename)[0].replace("_", " ").replace("-", " ").strip().title() or "Candidate"
+        slug = "".join(ch.lower() if ch.isalnum() else "." for ch in base_name).strip(".") or "candidate"
+        email_id = f"{slug}.{frappe.generate_hash(length=5)}@imported.local"
 
-    applicant.resume_attachment = file_doc.file_url
-    applicant.save(ignore_permissions=True)
+        applicant = frappe.get_doc({
+            "doctype": "Job Applicant",
+            "applicant_name": base_name,
+            "email_id": email_id,
+            "status": "Open",
+            "source_channel": "Direct",
+        }).insert(ignore_permissions=True)
 
-    return {
-        "job_applicant": applicant.name,
-        "applicant_name": applicant.applicant_name,
-        "file_url": file_doc.file_url,
-    }
+        file_doc = save_file(
+            fname=filename,
+            content=content,
+            dt="Job Applicant",
+            dn=applicant.name,
+            is_private=1,
+        )
+
+        applicant.resume_attachment = file_doc.file_url
+        applicant.save(ignore_permissions=True)
+        parse_resume(applicant.name)
+        created.append(applicant.name)
+
+    if not getattr(frappe.flags, "in_test", False):
+        frappe.db.commit()
+
+    return {"created": len(created), "names": created}
