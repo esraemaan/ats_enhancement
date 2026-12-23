@@ -57,3 +57,24 @@ def bulk_import_resumes():
         frappe.db.commit()
 
     return {"created": len(created), "names": created}
+
+import csv
+import io
+
+@frappe.whitelist()
+def export_shortlisted(min_score: float = 60.0) -> str:
+    """Export Job Applicants with ai_score >= min_score (default 60) as a CSV string."""
+    threshold = float(min_score) if min_score is not None else 60.0
+    data = frappe.db.get_all(
+        "Job Applicant",
+        filters=[["ai_score", ">=", threshold]],
+        fields=["name", "applicant_name", "email_id", "ai_score", "status"],
+        order_by="ai_score desc",
+    )
+
+    output = io.StringIO()
+    fieldnames = ["name", "applicant_name", "email_id", "ai_score", "status"]
+    writer = csv.DictWriter(output, fieldnames=fieldnames, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows([dict(row) for row in data])
+    return output.getvalue()
