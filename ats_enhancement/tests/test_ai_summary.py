@@ -28,7 +28,7 @@ class TestAISummaryGroq(FrappeTestCase):
         }
         mock_post.return_value = mock_resp
 
-        with patch.object(frappe, "conf", {"groq_api_key": "gsk_test_valid_key"}):
+        with patch.dict(frappe.conf, {"groq_api_key": "gsk_test_valid_key"}):
             summary = generate_summary("Resume content with Python, SQL, and Frappe experience.")
             self.assertIn("Experienced Python and Frappe developer", summary)
             mock_post.assert_called_once()
@@ -49,7 +49,7 @@ class TestAISummaryGroq(FrappeTestCase):
             tmp_path = tmp.name
 
         try:
-            with patch.object(frappe, "conf", {"groq_api_key": "gsk_test_valid_key"}):
+            with patch.dict(frappe.conf, {"groq_api_key": "gsk_test_valid_key"}):
                 applicant = frappe.get_doc({
                     "doctype": "Job Applicant",
                     "applicant_name": "Groq Summary Candidate",
@@ -66,5 +66,5 @@ class TestAISummaryGroq(FrappeTestCase):
     def test_generate_summary_edge_cases(self):
         self.assertEqual(generate_summary(""), "AI summary unavailable")
         self.assertEqual(generate_summary(None), "AI summary unavailable")
-        with patch.object(frappe, "conf", {}):
+        with patch.dict(frappe.conf, {"groq_api_key": ""}):
             self.assertEqual(generate_summary("Valid resume text"), "AI summary unavailable")
