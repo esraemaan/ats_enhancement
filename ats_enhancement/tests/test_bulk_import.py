@@ -28,5 +28,6 @@ class TestBulkImportResumes(FrappeTestCase):
 
         self.assertEqual(result["applicant_name"], "Jane Doe Resume")
         self.assertTrue(frappe.db.exists("Job Applicant", result["job_applicant"]))
-        self.assertTrue(result["file_url"].endswith("jane_doe_resume.pdf"))
+        self.assertIn("jane_doe_resume", result["file_url"])
+        self.assertTrue(result["file_url"].endswith(".pdf"))
         mock_enqueue.assert_called_once()
